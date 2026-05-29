@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+}
+
+/* Ocultar barras de scroll en todo el sistema; el scroll sigue funcionando (rueda, touch) */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animación para bottom sheet */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animación optimizada para menús flotantes (desde arriba) */
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px) translateZ(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) translateZ(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+/* Animación de destello sutil para card cerrada */
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer-slide {
+  animation: shimmer-slide 1.5s ease-in-out infinite;
+  animation-delay: 2s;
+  will-change: transform;
+}
+
+/* Tema oscuro para controles nativos (date, select) dentro del sistema MUROS */
+.muros-app input[type="date"],
+.muros-app input[type="datetime-local"],
+.muros-app input[type="time"],
+.muros-app select {
+  color-scheme: dark;
+}
+
+/* ========== TEMA CLARO: fondo blanco, texto NEGRO, cards blanco transparente ========== */
+[data-theme="light"] .muros-app,
+[data-theme="light"] .muros-app * {
+  --muros-text: #000000;
+  --muros-text-secondary: rgba(0, 0, 0, 0.8);
+  --muros-text-tertiary: rgba(0, 0, 0, 0.6);
+  --muros-card: rgba(255, 255, 255, 0.28);
+  --muros-card-subtle: rgba(255, 255, 255, 0.2);
+  --muros-border: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .muros-app {
+  color: var(--muros-text);
+}
+
+/* TEXTO: blanco → NEGRO en tema claro (sin grises) */
+[data-theme="light"] .text-white {
+  color: var(--muros-text) !important;
+}
+[data-theme="light"] .text-white\/90 {
+  color: var(--muros-text) !important;
+}
+[data-theme="light"] .text-white\/80,
+[data-theme="light"] .text-white\/70 {
+  color: var(--muros-text-secondary) !important;
+}
+[data-theme="light"] .text-white\/60,
+[data-theme="light"] .text-white\/55,
+[data-theme="light"] .text-white\/50,
+[data-theme="light"] .text-white\/40 {
+  color: var(--muros-text-tertiary) !important;
+}
+[data-theme="light"] .text-white\/75 {
+  color: var(--muros-text-secondary) !important;
+}
+
+/* $ del botón FAB: siempre blanco (después de text-white para que no lo sobrescriba) */
+[data-theme="light"] .keep-fab-white {
+  color: #ffffff !important;
+}
+
+/* Badges ARS/USD: mantener texto blanco en tema claro (ARS=azul, USD=verde, relleno sólido) */
+[data-theme="light"] .bg-blue-600,
+[data-theme="light"] .bg-emerald-600 {
+  color: #ffffff !important;
+}
+
+/* Botón Volver a Obras: mantener texto blanco en tema claro */
+[data-theme="light"] .btn-volver-obra {
+  color: #ffffff !important;
+}
+
+/* CARDS: blanco transparente (no crema) */
+[data-theme="light"] .bg-white\/15,
+[data-theme="light"] .bg-white\/20 {
+  background-color: var(--muros-card) !important;
+  border-color: var(--muros-border) !important;
+}
+[data-theme="light"] .bg-white\/10,
+[data-theme="light"] .bg-white\/5 {
+  background-color: var(--muros-card-subtle) !important;
+  border-color: var(--muros-border) !important;
+}
+
+/* Ventanas flotantes (modales): más blancas para destacar */
+[data-theme="light"] .muros-modal-panel {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Botones naranjas (Ver más, etc.) en tema claro: más visibles */
+[data-theme="light"] .btn-ver-mas {
+  background-color: rgba(255, 107, 53, 0.35) !important;
+  border-color: rgba(255, 107, 53, 0.6) !important;
+  color: #c2410c !important;
+}
+
+/* Header y Bottom Nav: blanco sutil para distinguirse (no tanto) */
+[data-theme="light"] .bg-black\/40,
+[data-theme="light"] .bg-black\/20 {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+/* Overlays (modales, menú Más) mantienen fondo oscuro para enfatizar */
+[data-theme="light"] .fixed.inset-0.bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Bordes */
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/15,
+[data-theme="light"] .border-white\/20,
+[data-theme="light"] .border-white\/30 {
+  border-color: var(--muros-border) !important;
+}
+
+/* Inputs y placeholders en tema claro */
+[data-theme="light"] .muros-app input,
+[data-theme="light"] .muros-app select,
+[data-theme="light"] .muros-app textarea {
+  color: var(--muros-text) !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: var(--muros-border) !important;
+}
+[data-theme="light"] .muros-app input::placeholder,
+[data-theme="light"] .muros-app textarea::placeholder {
+  color: rgba(0, 0, 0, 0.4) !important;
+}
+[data-theme="light"] .placeholder\:text-white\/50::placeholder {
+  color: rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Controles nativos en tema claro */
+[data-theme="light"] .muros-app input[type="date"],
+[data-theme="light"] .muros-app input[type="datetime-local"],
+[data-theme="light"] .muros-app input[type="time"],
+[data-theme="light"] .muros-app select {
+  color-scheme: light;
+}
+
+/* Header: blanco sutil */
+[data-theme="light"] header.border-white\/10 {
+  border-color: var(--muros-border) !important;
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+[data-theme="light"] .shadow-\[0_2px_8px_rgba\(0\,0\,0\,0\.3\)\] {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="light"] .shadow-\[0_-2px_10px_rgba\(0\,0\,0\,0\.3\)\] {
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Hover en tema claro */
+[data-theme="light"] .hover\:bg-white\/5:hover,
+[data-theme="light"] .hover\:bg-white\/10:hover,
+[data-theme="light"] .hover\:bg-white\/20:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.04\]:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+[data-theme="light"] .hover\:text-white:hover {
+  color: var(--muros-text) !important;
+}
+[data-theme="light"] .bg-white\/\[0\.04\] {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Dividers */
+[data-theme="light"] .divide-white\/10 > * {
+  border-color: var(--muros-border) !important;
+}
+
+/* Menú Más (BottomNavigation): totalmente blanco */
+[data-theme="light"] .muros-app.bg-black {
+  background-color: #ffffff !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Gráficos: colores de texto a negro */
+[data-theme="light"] svg text,
+[data-theme="light"] .recharts-text,
+[data-theme="light"] .recharts-cartesian-axis-tick-value {
+  fill: #000000 !important;
+}
+[data-theme="light"] .recharts-legend-item-text {
+  color: #000000 !important;
+}
+
+/* Mensajes de error/éxito: legibles en tema claro */
+[data-theme="light"] .text-red-200,
+[data-theme="light"] .text-red-300 {
+  color: #dc2626 !important;
+}
+[data-theme="light"] .text-green-200 {
+  color: #16a34a !important;
+}
+[data-theme="light"] .text-emerald-200,
+[data-theme="light"] .text-emerald-300 {
+  color: #059669 !important;
+}
+[data-theme="light"] .text-amber-200 {
+  color: #d97706 !important;
+}
+[data-theme="light"] .text-teal-200 {
+  color: #0d9488 !important;
+}
+[data-theme="light"] .bg-red-500\/20,
+[data-theme="light"] .bg-red-500\/30 {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(239, 68, 68, 0.25) !important;
+}
+[data-theme="light"] .bg-green-500\/20,
+[data-theme="light"] .bg-emerald-500\/20,
+[data-theme="light"] .bg-emerald-500\/30 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+[data-theme="light"] .bg-amber-500\/30 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+[data-theme="light"] .bg-yellow-500\/10 {
+  background-color: rgba(234, 179, 8, 0.1) !important;
+}
+/* Red para logout en menú claro */
+[data-theme="light"] .text-red-400 {
+  color: #dc2626 !important;
+}
+[data-theme="light"] .hover\:bg-red-500\/10:hover {
+  background-color: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* Drop-shadow en tema claro: mantenerlos sutiles */
+[data-theme="light"] .drop-shadow-sm,
+[data-theme="light"] .drop-shadow-md,
+[data-theme="light"] .drop-shadow-lg {
+  filter: none !important;
+}
+
+/* Gradientes naranja: mantener visibles */
+[data-theme="light"] .bg-gradient-to-tl.from-muros-orange\/30 {
+  background: linear-gradient(to top left, rgba(255, 107, 53, 0.15), transparent, transparent) !important;
+}
+[data-theme="light"] .bg-gradient-to-r.from-transparent.via-muros-orange\/70 {
+  background: linear-gradient(to right, transparent, rgba(255, 107, 53, 0.5), transparent) !important;
+}
